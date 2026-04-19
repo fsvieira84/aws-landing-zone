@@ -1,0 +1,53 @@
+aws_region = "us-east-1"
+aws_profile = "default"
+organization_name = "my-company"
+
+accounts = [
+  {
+    name        = "management"
+    email       = "management@my-company.com"
+    ou          = "Core"
+    description = "Conta de gerenciamento"
+  },
+  {
+    name        = "log"
+    email       = "logs@my-company.com"
+    ou          = "Core"
+    description = "Conta de logs e auditoria"
+  },
+  {
+    name        = "security"
+    email       = "security@my-company.com"
+    ou          = "Security"
+    description = "Conta de segurança"
+  }
+]
+
+organizational_units = [
+  {
+    name        = "Core"
+    description = "Contas de base e suporte"
+  },
+  {
+    name        = "Security"
+    description = "Contas de segurança e conformidade"
+  },
+  {
+    name        = "Sandbox"
+    description = "Ambientes de experimentação"
+  },
+  {
+    name        = "Production"
+    description = "Ambientes de produção"
+  }
+]
+
+vpcs = [
+  {
+    name      = "shared-services"
+    cidr      = "10.0.0.0/16"
+    az_count  = 2
+    public_subnet_cidrs  = ["10.0.1.0/24", "10.0.2.0/24"]
+    private_subnet_cidrs = ["10.0.101.0/24", "10.0.102.0/24"]
+  }
+]
